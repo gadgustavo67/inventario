@@ -4,7 +4,6 @@ pipeline {
     environment {
         JAVA_HOME = '/home/gustavo/.tools/jdk-21.0.11+10'
         PATH = "${JAVA_HOME}/bin:${env.PATH}"
-        APP_DIR = '/home/gustavo/proyectos/inventario'
     }
 
     options {
@@ -12,18 +11,6 @@ pipeline {
     }
 
     stages {
-        stage('Preparar') {
-            steps {
-                sh '''
-                    set -e
-                    # Copia al workspace de Jenkins (evita escribir en el proyecto)
-                    find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-                    cp -a "$APP_DIR"/. .
-                    rm -rf target
-                '''
-            }
-        }
-
         stage('Verificar entorno') {
             steps {
                 sh '''
