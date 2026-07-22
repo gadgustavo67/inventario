@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categoria')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+    <main class="container container-narrow">
+        <div class="page-header">
+            <h1 th:text="${categoria.id == null} ? 'Nueva categoria' : 'Editar categoria'">Categoria</h1>
+            <a th:href="@{/categorias}" class="btn btn-ghost">Volver</a>
+        </div>
+
+        <div class="card">
+            <form th:action="@{/categorias}" th:object="${categoria}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" th:field="*{nombre}" placeholder="Nombre de la categoria">
+                    <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripcion</label>
+                    <textarea th:field="*{descripcion}" rows="3" placeholder="Descripcion (opcional)"></textarea>
+                    <span class="field-error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a th:href="@{/categorias}" class="btn btn-ghost">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

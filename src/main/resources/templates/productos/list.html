@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Productos</h1>
+            <a th:href="@{/productos/nuevo}" class="btn btn-primary">+ Nuevo producto</a>
+        </div>
+
+        <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+
+        <div class="card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Categoria</th>
+                        <th>Descripcion</th>
+                        <th class="text-right">Precio</th>
+                        <th class="text-right">Stock</th>
+                        <th class="text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(productos)}">
+                        <td colspan="6" class="empty">No hay productos cargados.</td>
+                    </tr>
+                    <tr th:each="p : ${productos}">
+                        <td th:text="${p.nombre}">Nombre</td>
+                        <td><span class="badge" th:text="${p.categoria != null ? p.categoria.nombre : '-'}">Cat</span></td>
+                        <td th:text="${p.descripcion}">Desc</td>
+                        <td class="text-right" th:text="'$' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$0.00</td>
+                        <td class="text-right" th:text="${p.stock}">0</td>
+                        <td class="text-right actions">
+                            <a th:href="@{/productos/{id}/editar(id=${p.id})}" class="btn btn-sm">Editar</a>
+                            <form th:action="@{/productos/{id}/eliminar(id=${p.id})}" method="post"
+                                  onsubmit="return confirm('¿Eliminar este producto?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

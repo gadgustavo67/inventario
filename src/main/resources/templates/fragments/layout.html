@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' - Inventario'">Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav th:fragment="navbar" class="navbar">
+        <div class="navbar-brand">📦 Inventario</div>
+        <div class="navbar-links">
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/categorias}">Categorias</a>
+        </div>
+        <div class="navbar-user">
+            <span sec:authentication="name">usuario</span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn btn-ghost">Salir</button>
+            </form>
+        </div>
+    </nav>
+</body>
+</html>
